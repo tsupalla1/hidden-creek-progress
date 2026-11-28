@@ -265,7 +265,6 @@ window.dash = (function () {
 .hc-steps li.now .dot::after { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--st-build); }
 .hc-steps .t { font-weight: 500; }
 .hc-steps li.wait .t { color: var(--muted); font-weight: 400; }
-.hc-steps .d.about { font-style: italic; }
 .hc-steps .d { display: block; color: var(--muted); font-size: .9rem; line-height: 1.35; font-variant-numeric: lining-nums tabular-nums; }
 .hc-sl-det { list-style: none; margin: .8rem 0 0; padding: .7rem 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .4rem; font-size: .95rem; }
 .hc-sl-det li { display: grid; grid-template-columns: 5.6rem 1fr; gap: .6rem; align-items: baseline; }
@@ -571,12 +570,12 @@ window.dash = (function () {
   // Foundation is most of the early work, so while a building is in it, show its steps instead of a percent.
   // Status comes from the dated milestones the refresh writes from the field notes.
   const FSTEPS = [
-    { name: 'Piers', about: 'Concrete columns drilled into the ground that carry the building', re: /\bpiers?\b/i, done: /poured|complete|ready|done|finished/i, did: 'Piers poured' },
-    { name: 'Footings', about: 'The wide concrete base the walls sit on', re: /footing/i, done: /footings? poured|footing pour (?:finished|done|complete)/i, did: 'Footings poured' },
-    { name: 'Walls', about: 'The poured concrete basement walls', re: /foundation wall|\bwalls\b/i, done: /walls? (?:were )?poured|strip|ready for/i, did: 'Walls poured' },
-    { name: 'Dampproofing', about: 'A coating on the walls and a drain pipe at their base that keep ground water out', short: 'Damp\u00adproof', re: /dampproof|drain tile|drainage/i, not: /ready for/i, done: /done|finished|complete/i, did: 'Dampproofing done' },
-    { name: 'Backfill', about: 'Placing soil back around the foundation walls', re: /backfill/i, done: /finished|done|complete/i, did: 'Backfill done' },
-    { name: 'Slab', about: 'The concrete floor poured inside the foundation', re: /slab pour|slabs? poured|basement floor|floor pour/i, done: /poured|done|complete|finished/i, did: 'Slab poured' }
+    { name: 'Piers', re: /\bpiers?\b/i, done: /poured|complete|ready|done|finished/i, did: 'Piers poured' },
+    { name: 'Footings', re: /footing/i, done: /footings? poured|footing pour (?:finished|done|complete)/i, did: 'Footings poured' },
+    { name: 'Walls', re: /foundation wall|\bwalls\b/i, done: /walls? (?:were )?poured|strip|ready for/i, did: 'Walls poured' },
+    { name: 'Dampproofing', short: 'Damp\u00adproof', re: /dampproof|drain tile|drainage/i, not: /ready for/i, done: /done|finished|complete/i, did: 'Dampproofing done' },
+    { name: 'Backfill', re: /backfill/i, done: /finished|done|complete/i, did: 'Backfill done' },
+    { name: 'Slab', re: /slab pour|slabs? poured|basement floor|floor pour/i, done: /poured|done|complete|finished/i, did: 'Slab poured' }
   ];
   const NOT_WORK = /\b(?:plans?|scheduled|planned|coordinated|approach|approved|delivered|target)\b/i;
   const footSteps = (building, type) => {
@@ -856,7 +855,7 @@ window.dash = (function () {
     fs.list.forEach(x => {
       const li = el('li', x.status), info = el('div');
       li.append(el('span', 'dot'));
-      info.append(el('span', 't', x.name), el('span', 'd about', x.about), el('span', 'd', x.status === 'done' ? (x.date ? `Done ${md(x.date)}` : 'Done') : x.status === 'now' ? `Started ${md(x.date)}` : 'Not started'));
+      info.append(el('span', 't', x.name), el('span', 'd', x.status === 'done' ? (x.date ? `Done ${md(x.date)}` : 'Done') : x.status === 'now' ? `Started ${md(x.date)}` : 'Not started'));
       li.append(info); ol.append(li);
     });
     return ol;
