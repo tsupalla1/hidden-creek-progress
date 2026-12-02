@@ -39,8 +39,8 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); -webkit-t
 // Minimal stand-in for the dashboard runtime: serves the embedded data to the page script.
 window.dash = (function () {
   const raw = JSON.parse(document.getElementById('hc-data').textContent);
-  // Buildings kept off the page until work there is near (Lots 9-10: permitted, but not starting for a while)
-  const HIDDEN = ['Lots 9-10'];
+  // Buildings kept off the page until work there is near
+  const HIDDEN = [];
   if (raw.buildings) raw.buildings = raw.buildings.filter(r => !HIDDEN.includes(r.building));
   const data = (id) => raw[id] ? { status: 'ok', data: raw[id] } : { status: 'missing', data: [] };
   return { data, hidden: HIDDEN };
