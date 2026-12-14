@@ -12,6 +12,8 @@ Drop photos here and the progress page picks them up on the next weekday refresh
 - `photos/lots-31-34/`
 - `photos/lots-35-38/`
 - `photos/lots-39-42/`
+- `photos/lots-54-55/`
+- `photos/lots-56-59/`
 - `photos/lots-9-10/`
 - `photos/site/` for streets, grading and anything not tied to one building
 
