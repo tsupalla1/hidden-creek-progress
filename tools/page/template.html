@@ -163,6 +163,7 @@ window.dash = (function () {
 .hc-map .bg.sel .bl { stroke: var(--pl-ink); stroke-width: 4; opacity: 1; }
 .hc-map .lb { font-family: var(--hc-font); font-size: 18px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.4); stroke-width: 3px; pointer-events: none; }
 .hc-map .lb.un { display: none; }
+.hc-map .creek-lb { font-family: var(--hc-font); font-size: 22px; font-style: italic; font-weight: 600; letter-spacing: .04em; fill: #1f4f6e; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; pointer-events: none; }
 .hc-map .pulse { fill: none; stroke: #fff; stroke-width: 3; pointer-events: none; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hc-map .pulse { animation: hc-pulse 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -421,10 +422,10 @@ window.dash = (function () {
     </div>
     <p class="hc-take" id="takeaway"></p>
     <div class="hc-plan" id="street">
-      <div class="hc-map" id="hc-map"><svg id="hc-overlay" viewBox="0 0 1550 770" role="group" aria-label="Hidden Creek Reserve site plan, buildings shaded by construction stage"><rect width="1550" height="770" fill="#fff"/><image id="hc-plat" width="1550" height="770"/><g id="hc-blds"></g></svg><div class="hc-tip" id="hc-tip" hidden></div></div>
+      <div class="hc-map" id="hc-map"><svg id="hc-overlay" viewBox="0 0 1550 770" role="group" aria-label="Hidden Creek Reserve site plan, buildings shaded by construction stage"><rect width="1550" height="770" fill="#fff"/><image id="hc-plat" width="1550" height="770"/><text class="creek-lb" x="1176" y="300" text-anchor="middle" transform="rotate(-66 1176 300)">Hidden Creek</text><g id="hc-blds"></g></svg><div class="hc-tip" id="hc-tip" hidden></div></div>
       <div class="hc-plan-foot">
         <div class="hc-legend" id="hc-legend"></div>
-        <div class="hc-seg" role="group" aria-label="Site plan view"><button type="button" id="v-active" aria-pressed="true">Active buildings</button><button type="button" id="v-all" aria-pressed="false">Whole site</button></div>
+        <div class="hc-seg" role="group" aria-label="Site plan view"><button type="button" id="v-all" aria-pressed="true">Whole site</button><button type="button" id="v-west" aria-pressed="false">West of creek</button><button type="button" id="v-east" aria-pressed="false">East of creek</button></div>
       </div>
     </div>
     <section class="hc-today" id="today" aria-labelledby="today-h">
@@ -716,8 +717,10 @@ window.dash = (function () {
   if (window.HC_PLAT) $('hc-plat').setAttribute('href', window.HC_PLAT);
   const blds = $('hc-blds');
   const FULL = [0, 0, 1550, 770];
-  const ACTIVE = (() => {
-    const pts = LAYOUT.filter(bd => byLots.has(bd.lots)).flatMap(bd => bd.pts);
+  // zoomed views of each side of the creek (the creek runs between Lots 39-42 and Lots 43-59)
+  const EAST = (lots) => Number(String(lots).split('-')[0]) >= 43;
+  const fit = (list) => {
+    const pts = list.flatMap(bd => bd.pts);
     if (!pts.length) return FULL;
     let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
     const pad = 70; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
@@ -725,9 +728,11 @@ window.dash = (function () {
     let w = x1 - x0, h = y1 - y0;
     if (h > w * .78) { const nw = h / .78; x0 -= (nw - w) / 2; w = nw; }
     if (w > h * 2) { const nh = w / 2; y0 -= (nh - h) / 2; h = nh; }
+    w = Math.min(w, 1550); h = Math.min(h, 770);
     x0 = Math.max(0, Math.min(x0, 1550 - w)); y0 = Math.max(0, Math.min(y0, 770 - h));
-    return [x0, y0, Math.min(w, 1550), Math.min(h, 770)];
-  })();
+    return [x0, y0, w, h];
+  };
+  const VIEWS = { all: FULL, west: fit(LAYOUT.filter(bd => /^\d+-\d+$/.test(bd.lots) && !EAST(bd.lots))), east: fit(LAYOUT.filter(bd => /^\d+-\d+$/.test(bd.lots) && EAST(bd.lots))) };
   let vb = FULL.slice(), anim = 0;
   const setVB = (target, instant) => {
     cancelAnimationFrame(anim);
@@ -741,14 +746,12 @@ window.dash = (function () {
     anim = requestAnimationFrame(step);
   };
   const setView = (mode, instant) => {
-    $('v-active').setAttribute('aria-pressed', String(mode === 'active'));
-    $('v-all').setAttribute('aria-pressed', String(mode !== 'active'));
+    ['all', 'west', 'east'].forEach(m => $('v-' + m).setAttribute('aria-pressed', String(m === mode)));
     tip.hidden = true;
-    setVB(mode === 'active' ? ACTIVE : FULL, instant);
+    setVB(VIEWS[mode] || FULL, instant);
   };
-  $('v-active').onclick = () => setView('active');
-  $('v-all').onclick = () => setView('all');
-  setView(matchMedia('(min-width: 900px)').matches ? 'all' : 'active', true);
+  ['all', 'west', 'east'].forEach(m => { $('v-' + m).onclick = () => setView(m); });
+  setView('all', true);
 
   const showTip = (bd, r, ev) => {
     if (!matchMedia('(hover: hover)').matches) return;
