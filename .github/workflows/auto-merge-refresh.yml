@@ -1,0 +1,69 @@
+# Merges the weekday progress-page refresh PRs by itself, so the live site
+# updates without a manual merge (Tyler approved this, 2026-12-18).
+# It only merges a PR that:
+#   - comes from a claude/ branch in this repository into main,
+#   - has a title starting "Refresh from field notes",
+#   - changes nothing but index.html, recap.pdf and files under videos/.
+# Anything else is left for a person to review. A merge made with the
+# workflow token does not start other workflows, so this then starts
+# "Publish website" itself.
+name: Auto-merge page refresh
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: auto-merge-refresh
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'claude/') &&
+      startsWith(github.event.pull_request.title, 'Refresh from field notes') &&
+      github.event.pull_request.base.ref == 'main' &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - name: Check the PR only touches the refresh files
+        id: files
+        run: |
+          files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename')
+          echo "$files"
+          bad=$(echo "$files" | grep -vE '^(index\.html|recap\.pdf|videos/.+)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::notice::Not auto-merging, this PR also changes: $bad"
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Merge
+        id: merge
+        if: steps.files.outputs.ok == '1'
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA" --jq .message; then
+              echo "merged=1" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Could not merge PR #$PR"; exit 1
+      - name: Publish website
+        if: steps.merge.outputs.merged == '1'
+        run: gh workflow run pages.yml --repo "$REPO" --ref main
+      - name: Delete the merged branch
+        if: steps.merge.outputs.merged == '1'
+        run: gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH" || true
