@@ -11,8 +11,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121615" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141b1f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hidden Creek">
@@ -21,14 +21,14 @@
 <link rel="icon" type="image/png" href="{{ICON}}">
 <style>
 :root {
-  --color-bg:#f6f5f1; --color-panel:#ffffff; --color-fg:#1d2422; --color-fg-muted:#5c6764; --color-border-line:#dfe1dc;
-  --creek:#2e6b6a; --creek-soft:#e3eeec; --amber:#a86d14;
+  --color-bg:#f7f4ee; --color-panel:#ffffff; --color-fg:#1d2a30; --color-fg-muted:#66706f; --color-border-line:#e2ddd2;
+  --creek:#1d2a30; --creek-soft:#efe9dd; --amber:#9a6b2f; --bronze:#a8875a; --tint:#ebe6db;
   --st-plans:#7d868c; --st-permit:#2f7bd0; --st-build:#7b3fb3; --st-done:#1f3a5f;
-  --shadow: 0 1px 2px rgba(20,30,28,.06), 0 6px 20px rgba(20,30,28,.06);
+  --shadow: 0 1px 2px rgba(29,42,48,.05);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg:#121615; --color-panel:#1a201e; --color-fg:#e7ece9; --color-fg-muted:#9aa6a2; --color-border-line:#2c3532; --creek:#7cc2bd; --creek-soft:#1d2d2b; --amber:#e0a14a; --st-build:#a77bd6; --st-permit:#6aa7ea; --st-done:#8fb0dd; --shadow:none; color-scheme:dark; } }
-:root[data-theme="dark"] { --color-bg:#121615; --color-panel:#1a201e; --color-fg:#e7ece9; --color-fg-muted:#9aa6a2; --color-border-line:#2c3532; --creek:#7cc2bd; --creek-soft:#1d2d2b; --amber:#e0a14a; --st-build:#a77bd6; --st-permit:#6aa7ea; --st-done:#8fb0dd; --shadow:none; color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg:#141b1f; --color-panel:#1b2429; --color-fg:#ece7dc; --color-fg-muted:#9ba3a2; --color-border-line:#2c373c; --creek:#ece7dc; --creek-soft:#26302f; --amber:#d6a868; --bronze:#c9a874; --tint:#2c373c; --st-build:#a77bd6; --st-permit:#6aa7ea; --st-done:#8fb0dd; --shadow:none; color-scheme:dark; } }
+:root[data-theme="dark"] { --color-bg:#141b1f; --color-panel:#1b2429; --color-fg:#ece7dc; --color-fg-muted:#9ba3a2; --color-border-line:#2c373c; --creek:#ece7dc; --creek-soft:#26302f; --amber:#d6a868; --bronze:#c9a874; --tint:#2c373c; --st-build:#a77bd6; --st-permit:#6aa7ea; --st-done:#8fb0dd; --shadow:none; color-scheme:dark; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--color-bg); color: var(--color-fg); -webkit-tap-highlight-color: transparent; }
@@ -49,7 +49,7 @@ window.dash = (function () {
 <style>
 {{FONTS}}
 .hc-page {
-  --hc-font: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --hc-font: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --disp: 'Newsreader', Georgia, serif;
   --muted: var(--color-fg-muted); --line: var(--color-border-line); --panel: var(--color-panel);
   --ahead: color-mix(in oklab, var(--color-fg) 9%, var(--color-panel));
   --gutter: max(16px, env(safe-area-inset-left, 0px));
@@ -89,7 +89,7 @@ window.dash = (function () {
 .hc-hero { display: grid; grid-template-columns: 1fr; grid-template-areas: "title" "plan" "take" "today"; gap: 1.5rem; padding-top: 1rem; }
 .hc-hero .hc-title { grid-area: title; } .hc-hero .hc-plan { grid-area: plan; margin-bottom: 0; } .hc-hero .hc-take { grid-area: take; margin: 0; } .hc-hero .hc-today { grid-area: today; }
 @media (min-width: 860px) { .hc-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "title today" "take today" "plan plan"; gap: 1rem 2.5rem; align-items: start; } .hc-hero .hc-plan { margin-top: 1rem; } }
-.hc-title h1 { font-weight: 400; font-size: clamp(2.3rem, 10vw, 3.8rem); line-height: 1; letter-spacing: -.012em; margin: .45rem 0 .6rem; text-wrap: balance; }
+.hc-title .hc-print-name { font-weight: 400; font-size: clamp(2.3rem, 10vw, 3.8rem); line-height: 1; letter-spacing: -.012em; margin: .45rem 0 .6rem; text-wrap: balance; }
 .hc-title .loc { color: var(--creek); font-style: italic; font-size: 1.15rem; margin: 0; }
 .hc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: .7rem; }
 .hc-updated { color: var(--muted); font-size: .92rem; margin: 0; display: inline-flex; align-items: center; gap: .45rem; }
@@ -381,7 +381,7 @@ window.dash = (function () {
   .hc { gap: 1.3rem; max-width: none; padding: 0; font-size: 10.5pt; }
   .hc-page { font-size: 10.5pt; }
   .hc-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "title today" "take today" "plan plan"; gap: .8rem 1.2rem; padding-top: 0; }
-  .hc-title h1 { font-size: 30pt; }
+  .hc-title .hc-print-name { font-size: 30pt; }
   .hc-stats { margin-top: 0; }
   .hc-stat .val { font-size: 22pt; }
   .hc-recap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -396,6 +396,71 @@ window.dash = (function () {
   .hc-map .pulse { display: none; }
   * { animation: none !important; }
 }
+/* ---------- Signature look (Dec 2026): cover image, fact strip, serif heads, bronze accents ---------- */
+.hc-page { font-size: 1rem; line-height: 1.55; }
+.hc-page *:not(.hc-updated) { border-radius: 4px; }
+.hc-page img, .hc-page .hc-map, .hc-page .hc-phases > span { border-radius: 2px; }
+.hc-page h2 { font-family: var(--disp); font-weight: 400; font-size: 2.1rem; letter-spacing: -.01em; }
+.hc-page h3, .eyebrow, .hc-sched thead th { font-size: .7rem; letter-spacing: .18em; font-weight: 600; color: var(--bronze); }
+.sec-head { border-top: 1px solid var(--line); padding-top: 1.4rem; margin-bottom: 1.3rem; }
+.sec-head p { font-style: normal; font-size: .9rem; }
+.hc-brand { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; }
+.hc-tabs a { font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+.hc-tabs a[aria-current="true"] { background: none; color: var(--color-fg); box-shadow: inset 0 -2px 0 var(--bronze); border-radius: 0; }
+.hc-cover { position: relative; min-height: min(46vh, 30rem); color: #fff; display: flex; align-items: flex-end; background: #1d2a30 50% 45% / cover no-repeat; }
+@media (min-width: 760px) { .hc-cover { min-height: 26rem; } }
+.hc-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,34,40,.55) 0%, rgba(23,34,40,.88) 100%); }
+.hc-cover.photo::before { background: linear-gradient(180deg, rgba(16,24,28,.1) 30%, rgba(16,24,28,.82) 100%); }
+.hc-cover-in { position: relative; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2rem var(--gutter); }
+.hc-mark { display: flex; align-items: center; gap: .9rem; margin: 0; font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: #d9c29b; font-weight: 600; }
+.hc-mark svg { width: 2.6rem; height: 2.6rem; flex: none; }
+.hc-cover h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(2.6rem, 10vw, 5.2rem); line-height: 1; letter-spacing: -.015em; margin: .9rem 0 .5rem; text-wrap: balance; }
+.hc-cover p.sub { margin: 0; opacity: .9; letter-spacing: .02em; }
+.hc-facts { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid var(--line); }
+@media (min-width: 760px) { .hc-facts { grid-template-columns: repeat(4, 1fr); } }
+.hc-facts div { padding: .9rem var(--gutter); border-right: 1px solid var(--line); }
+.hc-facts div:nth-child(2n) { border-right: 0; }
+@media (min-width: 760px) { .hc-facts div:nth-child(2n) { border-right: 1px solid var(--line); } .hc-facts div:last-child { border-right: 0; } }
+.hc-facts small { display: block; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--bronze); font-weight: 600; }
+.hc-facts b { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; }
+@media screen { .hc-title > .eyebrow, .hc-title > .hc-print-name, .hc-title > .loc { display: none; } }
+.hc-hero { padding-top: 1.6rem; grid-template-areas: "plan" "title" "take" "today"; }
+@media (min-width: 860px) { .hc-hero { grid-template-areas: "plan plan" "take today" "title today"; } }
+.hc-meta { margin-top: 0; }
+.hc-updated::before { background: var(--bronze); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bronze) 22%, transparent); }
+.hc-share { color: var(--color-fg); text-decoration-color: var(--bronze); }
+.hc-take { font-family: var(--disp); font-style: normal; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.25; max-width: 30ch; }
+.hc-today, .hc-recap, .hc-bldg, .hc-sched-wrap, .hc-sl, .hc-map { border-color: var(--line); box-shadow: var(--shadow); }
+.hc-today { border-top: 3px solid var(--bronze); }
+.hc-today .when b { font-family: var(--disp); font-weight: 400; font-size: 1.35rem; }
+.hc-today .rel, .hc-sheet .up .dt { color: var(--amber); font-style: normal; font-size: .82rem; }
+.dots li::before { background: var(--bronze); width: .4rem; height: .4rem; }
+.dots.open li::before { border-color: var(--bronze); }
+.hc-stat .val { font-family: var(--disp); }
+.hc-stat .note { font-style: normal; }
+.hc-recap-sum { font-family: var(--disp); font-style: normal; font-size: 1.3rem; }
+.hc-btn { border: 1px solid var(--color-fg); color: var(--color-fg); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+.hc-btn.primary { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.hc-btn:hover { background: var(--creek-soft); }
+.hc-btn.primary:hover { background: var(--color-fg); opacity: .9; }
+.hc-bldg:hover { box-shadow: 0 10px 30px rgba(29,42,48,.1); }
+.hc-bldg .name, .hc-sheet .s-name, .hc-sl .h b, .hc-sched tbody th, .ag-date b { font-family: var(--disp); font-weight: 400; }
+.hc-bldg .foot { font-style: normal; }
+.hc-bldg .more { color: var(--amber); font-weight: 600; }
+.hc-pill { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; background: var(--creek-soft); border: 0; color: var(--color-fg); }
+.hc-bldg .hc-pill { font-size: .68rem; }
+.hc-phases > span { height: 5px; background: var(--tint); }
+.hc-phases > span.done { background: var(--color-fg); }
+.hc-phases > span.now { background: var(--tint); } .hc-phases > span.now::after { background: var(--bronze); }
+.hc-steps li.now .dot { border-color: var(--bronze); } .hc-steps li.now .dot::after { background: var(--bronze); }
+.hc-sl-det li.now b, .hc-cell.now .s { color: var(--amber); }
+.ag-day.soon .ag-date b { color: var(--amber); }
+.hc-cell.done { background: var(--creek-soft); border-color: var(--line); }
+.hc-cell.now { background: color-mix(in oklab, var(--bronze) 14%, var(--color-panel)); border-color: var(--bronze); }
+.hc-chip { font-size: .85rem; }
+.hc-foot { font-style: normal; text-align: center; }
+.hc-foot::before { content: "Hidden Creek Reserve"; display: block; font-family: var(--disp); font-size: 1.4rem; color: var(--color-fg); margin-bottom: .3rem; }
+@media print { .hc-cover, .hc-facts, .hc-foot::before { display: none !important; } .hc-title .hc-print-name { font-family: var(--disp); } .hc-hero { grid-template-areas: "title today" "take today" "plan plan"; } }
 </style>
 
 <div class="hc-page">
@@ -408,11 +473,23 @@ window.dash = (function () {
   </div>
 </div>
 
+<div class="hc-cover" id="hc-cover">
+  <div class="hc-cover-in">
+    <p class="hc-mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 21 20 9l14 12"/><path d="M10 18v13h20V18"/><path d="M4 35c4-3 8-3 12 0s8 3 12 0 8-3 8-3"/></svg>Construction update</p>
+    <h1>Hidden Creek Reserve</h1>
+    <p class="sub">Townhomes in Shawnee, Kansas</p>
+  </div>
+</div>
+<div class="hc-facts" aria-label="About the community">
+  <div><small>Supervisor</small><b>Tyler Supalla</b></div><div><small>Homes</small><b>59 townhomes</b></div>
+  <div><small>Location</small><b>Shawnee, Kansas</b></div><div><small>Community</small><b>With clubhouse</b></div>
+</div>
+
 <main class="hc">
   <header class="hc-hero" id="top">
     <div class="hc-title">
       <p class="eyebrow">Construction update by Tyler Supalla, Supervisor</p>
-      <h1>Hidden Creek Reserve</h1>
+      <p class="hc-print-name" aria-hidden="true">Hidden Creek Reserve</p>
       <p class="loc">Townhomes in Shawnee, Kansas</p>
       <div class="hc-meta">
         <p class="hc-updated">Last updated <time id="hc-updated" datetime="{{UPDATED}}"></time></p>
@@ -493,7 +570,9 @@ window.dash = (function () {
   <div class="lb-cap" id="lb-cap"></div>
 </dialog>
 </div>
-<script>window.HC_PLAT = "{{PLAT}}";</script>
+<script>window.HC_PLAT = "{{PLAT}}";
+// Cover: a whole-site photo if one is set (window.HC_COVER), else the site plan rendering under a dark wash
+(function () { const c = document.getElementById('hc-cover'); if (!c) return; const src = window.HC_COVER || window.HC_PLAT; if (src) c.style.backgroundImage = 'url("' + src + '")'; if (window.HC_COVER) c.classList.add('photo'); })();</script>
 <script>
 (function () {
   // ---------- helpers ----------

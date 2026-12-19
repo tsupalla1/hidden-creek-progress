@@ -8,7 +8,9 @@ photos = re.search(r'<script type="application/json" id="hc-photos">(.*?)</scrip
 vm = re.search(r'<script type="application/json" id="hc-videos">(.*?)</script>', h, re.S)
 videos = vm.group(1) if vm else "[]"
 plat = re.search(r'window\.HC_PLAT = "(.*?)"', h, re.S).group(1)
-fonts = "\n".join(re.findall(r"@font-face \{[^}]*\}", h))
+import os
+fcss = os.path.join(os.path.dirname(os.path.abspath(tpl)), "fonts.css")  # the layout's own fonts, when it has them
+fonts = open(fcss).read().strip() if os.path.exists(fcss) else "\n".join(re.findall(r"@font-face \{[^}]*\}", h))
 upd = re.search(r'<time id="hc-updated" datetime="([^"]*)"', h).group(1)
 ic = open(icon).read().strip()
 for k, v in [("{{HC_DATA}}", data), ("{{FONTS}}", fonts), ("{{UPDATED}}", upd), ("{{ICON}}", ic), ("{{PLAT}}", plat), ("{{PHOTOS}}", photos), ("{{VIDEOS}}", videos)]:
