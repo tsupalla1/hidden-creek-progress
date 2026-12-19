@@ -501,7 +501,6 @@ window.dash = (function () {
       <div class="hc-map" id="hc-map"><svg id="hc-overlay" viewBox="0 0 1550 770" role="group" aria-label="Hidden Creek Reserve site plan, buildings shaded by construction stage"><rect width="1550" height="770" fill="#fff"/><image id="hc-plat" width="1550" height="770"/><g id="hc-blds"></g></svg><div class="hc-tip" id="hc-tip" hidden></div></div>
       <div class="hc-plan-foot">
         <div class="hc-legend" id="hc-legend"></div>
-        <div class="hc-seg" role="group" aria-label="Site plan view"><button type="button" id="v-active" aria-pressed="true">Active buildings</button><button type="button" id="v-all" aria-pressed="false">Whole site</button></div>
       </div>
     </div>
     <section class="hc-today" id="today" aria-labelledby="today-h">
@@ -795,39 +794,9 @@ window.dash = (function () {
   if (window.HC_PLAT) $('hc-plat').setAttribute('href', window.HC_PLAT);
   const blds = $('hc-blds');
   const FULL = [0, 0, 1550, 770];
-  const ACTIVE = (() => {
-    const pts = LAYOUT.filter(bd => byLots.has(bd.lots)).flatMap(bd => bd.pts);
-    if (!pts.length) return FULL;
-    let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
-    const pad = 70; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
-    // keep a pleasant shape: no taller than 4:3, no wider than the full plan
-    let w = x1 - x0, h = y1 - y0;
-    if (h > w * .78) { const nw = h / .78; x0 -= (nw - w) / 2; w = nw; }
-    if (w > h * 2) { const nh = w / 2; y0 -= (nh - h) / 2; h = nh; }
-    x0 = Math.max(0, Math.min(x0, 1550 - w)); y0 = Math.max(0, Math.min(y0, 770 - h));
-    return [x0, y0, Math.min(w, 1550), Math.min(h, 770)];
-  })();
-  let vb = FULL.slice(), anim = 0;
-  const setVB = (target, instant) => {
-    cancelAnimationFrame(anim);
-    const from = vb.slice(), t0 = performance.now(), dur = instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
-    const step = (now) => {
-      const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
-      vb = from.map((v, i) => v + (target[i] - v) * e);
-      svg.setAttribute('viewBox', vb.join(' '));
-      if (k < 1) anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
-  };
-  const setView = (mode, instant) => {
-    $('v-active').setAttribute('aria-pressed', String(mode === 'active'));
-    $('v-all').setAttribute('aria-pressed', String(mode !== 'active'));
-    tip.hidden = true;
-    setVB(mode === 'active' ? ACTIVE : FULL, instant);
-  };
-  $('v-active').onclick = () => setView('active');
-  $('v-all').onclick = () => setView('all');
-  setView(matchMedia('(min-width: 900px)').matches ? 'all' : 'active', true);
+  // Work is under way across the whole site, so the plan always shows all of it
+  const vb = FULL.slice();
+  svg.setAttribute('viewBox', vb.join(' '));
 
   const showTip = (bd, r, ev) => {
     if (!matchMedia('(hover: hover)').matches) return;
