@@ -23,7 +23,7 @@
 :root {
   --color-bg:#f7f4ee; --color-panel:#ffffff; --color-fg:#1d2a30; --color-fg-muted:#66706f; --color-border-line:#e2ddd2;
   --creek:#1d2a30; --creek-soft:#efe9dd; --amber:#9a6b2f; --bronze:#806039; --tint:#ebe6db;
-  --st-plans:#7d868c; --st-permit:#2f7bd0; --st-build:#7b3fb3; --st-done:#1f3a5f;
+  --st-plans:#8f969b; --st-permit:#5f7385; --st-build:#9c4f1f; --st-found:#9c4f1f; --st-frame:#2f5d8a; --st-rough:#2f7f7a; --st-finish:#6b5a8e; --st-done:#3f6b3a;
   --shadow: 0 1px 2px rgba(29,42,48,.05);
   color-scheme: light;
 }
@@ -224,8 +224,8 @@ window.dash = (function () {
   .hc-bldg .latest { font-size: .95rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .hc-bldg .chev { display: block; position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.4rem; line-height: 1; }
 }
-/* The phase-by-phase grid is for wide screens and the PDF; on phones each building's sheet shows its steps */
-@media screen and (max-width: 899px) { #schedule, .hc-tabs a[href="#schedule"] { display: none !important; } }
+/* The phase-by-phase grid is for wide screens and the PDF; phones get one row per building that opens to its phases */
+@media screen and (min-width: 900px) { #sched-list { display: none; } }
 
 /* Schedule: table on wide screens, stacked list on phones */
 .hc-sched-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); display: none; box-shadow: var(--shadow); }
@@ -248,7 +248,13 @@ window.dash = (function () {
 .late { color: var(--amber) !important; }
 .hc-sched-list { display: flex; flex-direction: column; gap: .8rem; }
 .hc-sl { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 1rem 1.15rem; box-shadow: var(--shadow); }
-.hc-sl .h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .7rem; }
+.hc-sl .h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; cursor: pointer; list-style: none; min-height: 2.75rem; align-items: center; }
+.hc-sl .h::-webkit-details-marker { display: none; }
+.hc-sl .h span { color: var(--muted); font-size: .92rem; text-align: right; }
+.hc-sl .h span::after { content: ' ›'; display: inline-block; transition: transform .2s; }
+.hc-sl[open] .h span::after { transform: rotate(90deg); }
+.hc-sl[open] .h { margin-bottom: .7rem; }
+.hc-sl { padding-block: .4rem; }
 .hc-sl .h b { font-weight: 500; font-size: 1.2rem; }
 .hc-steps { list-style: none; margin: 0; padding: 0; position: relative; }
 .hc-steps li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .7rem; position: relative; padding-bottom: .7rem; }
@@ -370,7 +376,7 @@ window.dash = (function () {
 .hc-lb .lb-prev { left: 1rem; } .hc-lb .lb-next { right: 1rem; }
 
 @media print {
-  .hc-bar, .hc-share, .hc-actions, .hc-recap-text, .hc-plan-foot .hc-seg, .hc-chips, .hc-sheet, .hc-lb, .hc-more, .hc-sched-list, .hc-bldg .cover, .hc-bldg .more, .hc-tip { display: none !important; }
+  .hc-bar, .hc-share, #plan-big, .hc-plan-close, .hc-actions, .hc-recap-text, .hc-plan-foot .hc-seg, .hc-chips, .hc-sheet, .hc-lb, .hc-more, .hc-sched-list, .hc-bldg .cover, .hc-bldg .more, .hc-tip { display: none !important; }
   .hc-sched-wrap { display: block !important; overflow: visible; box-shadow: none; }
   body, .hc-page { background: #fff !important; }
   .hc-recap { break-inside: auto; }
@@ -403,6 +409,7 @@ window.dash = (function () {
 .sec-head p { font-style: normal; font-size: .9rem; }
 .hc-brand { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; }
 .hc-tabs a { font-size: .9rem; min-height: 2.75rem; padding-inline: .7rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 500; }
+@media (max-width: 759px) { .hc-tabs { justify-content: space-between; gap: 0; } .hc-tabs a { font-size: .84rem; padding-inline: .4rem; letter-spacing: .03em; } }
 .hc-tabs a[aria-current="true"] { background: none; color: var(--color-fg); box-shadow: inset 0 -2px 0 var(--bronze); border-radius: 0; }
 .hc-cover { position: relative; min-height: 15rem; color: #fff; display: flex; align-items: flex-end; background: #1d2a30 50% 45% / cover no-repeat; }
 @media (min-width: 760px) { .hc-cover { min-height: 20rem; } }
@@ -451,6 +458,13 @@ window.dash = (function () {
 .hc-chip { font-size: .85rem; }
 .hc-foot { font-style: normal; text-align: center; }
 .hc-foot::before { content: "Hidden Creek Reserve"; display: block; font-family: var(--disp); font-size: 1.4rem; color: var(--color-fg); margin-bottom: .3rem; }
+/* Enlarged plan on phones: full screen, drag to pan, tap a building as usual */
+#plan-big { display: none; }
+@media (max-width: 759px) { #plan-big { display: inline-flex; } }
+.hc-map.big { position: fixed; inset: 0; z-index: 40; border-radius: 0; border: 0; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: #fff; }
+.hc-map.big svg { width: 280vw; max-width: none; height: auto; min-height: 100%; }
+.hc-plan-close { display: none; position: fixed; z-index: 41; top: calc(.6rem + env(safe-area-inset-top, 0px)); right: .6rem; background: var(--color-fg); color: var(--color-bg); border: 0; min-height: 2.75rem; padding: 0 1rem; font: inherit; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+.hc-map.big + .hc-plan-close, .hc-plan-close.on { display: inline-flex; align-items: center; }
 @media print { .hc-foot::before { display: none !important; } .hc-cover { min-height: 0; background: none !important; color: #000; } .hc-cover::before { display: none; } .hc-cover-in { padding: 0; } .hc-mark, .hc-cover .hc-updated { color: #444; } .hc-mark svg { display: none; } .hc-cover h1 { font-size: 30pt; } .hc-hero { grid-template-areas: "stats today" "take today" "plan plan"; } }
 </style>
 
@@ -487,6 +501,7 @@ window.dash = (function () {
       <div class="hc-map" id="hc-map"><svg id="hc-overlay" viewBox="0 0 1550 770" role="group" aria-label="Hidden Creek Reserve site plan, buildings shaded by construction stage"><rect width="1550" height="770" fill="#fff"/><image id="hc-plat" width="1550" height="770"/><g id="hc-blds"></g></svg><div class="hc-tip" id="hc-tip" hidden></div></div>
       <div class="hc-plan-foot">
         <div class="hc-legend" id="hc-legend"></div>
+        <button class="hc-btn" id="plan-big" type="button">Enlarge plan</button>
       </div>
     </div>
     <section class="hc-today" id="today" aria-labelledby="today-h">
@@ -530,8 +545,9 @@ window.dash = (function () {
   </section>
 
   <section id="schedule">
-    <div class="sec-head"><h2>Schedule</h2><p>Each fourplex, phase by phase</p></div>
+    <div class="sec-head"><h2>Schedule</h2><p>Each building, phase by phase</p></div>
         <div class="hc-sched-wrap"><table class="hc-sched" id="sched-table"></table></div>
+    <div class="hc-sched-list" id="sched-list"></div>
     <p class="hc-note">Actual dates are the first and last days the field notes record the work. Target dates appear as the master schedule fills in.</p>
   </section>
 
@@ -609,8 +625,10 @@ window.dash = (function () {
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const lotKey = (b) => String(b).replace(/^Lots?\s*/, '');
   const lotNum = (b) => Number((String(b).match(/\d+/) || [0])[0]);
-  const stageColor = (i) => i >= 6 ? 'var(--st-done)' : i >= 2 ? 'var(--st-build)' : i === 1 ? 'var(--st-permit)' : 'var(--st-plans)';
-  const PLAN_FILL = (i) => i >= 6 ? '#1f3a5f' : i >= 2 ? '#7b3fb3' : i === 1 ? '#2f7bd0' : '#7d868c';
+  // One color per stage, the same on the plan, the pills and the legend
+  const STAGE_FILL = ['#8f969b', '#5f7385', '#9c4f1f', '#2f5d8a', '#2f7f7a', '#6b5a8e', '#3f6b3a'];
+  const PLAN_FILL = (i) => STAGE_FILL[Math.max(0, Math.min(6, i))];
+  const stageColor = PLAN_FILL;
   const splitLot = (t) => { const m = String(t).match(/^([^:]{2,28}):\s*(.*)$/); return m ? [m[1], m[2]] : [null, String(t)]; };
   const lotLine = (scope, text) => { const s = el('span'); if (scope) s.append(el('span', 'lot', scope + ' · ')); s.append(document.createTextNode(text)); return s; };
   const covers = (scope, building, type) => {
@@ -818,11 +836,28 @@ window.dash = (function () {
     g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
     blds.append(g);
   });
-  [['Plans', '#7d868c'], ['Permitted', '#2f7bd0'], ['Under construction', '#7b3fb3'], ['Complete', '#1f3a5f'], ['Not yet started', null]].forEach(([t, c]) => {
+  // legend: the stages in use now, in build order, then lots not started
+  const used = new Set(buildings.map(b => Number(b.stage_index)));
+  [...[0, 1, 2, 3, 4, 5, 6].filter(i => used.has(i)).map(i => [i === 1 ? 'Permitted' : STAGES[i], PLAN_FILL(i)]), ['Not yet started', null]].forEach(([t, c]) => {
     const sp = el('span'), i = el('i');
     if (c) i.style.background = c; else { i.style.background = 'transparent'; i.style.border = '1px solid var(--muted)'; }
     sp.append(i, document.createTextNode(t)); $('hc-legend').append(sp);
   });
+
+  // phones: enlarge the plan to full screen so buildings are big enough to tap
+  (function () {
+    const btn = $('plan-big'); if (!btn) return;
+    const close = el('button', 'hc-plan-close', 'Close plan'); close.type = 'button'; document.body.append(close);
+    let y0 = 0;
+    const shut = () => { map.classList.remove('big'); close.classList.remove('on'); document.documentElement.style.overflow = ''; window.scrollTo(0, y0); btn.focus(); };
+    btn.addEventListener('click', () => {
+      y0 = window.scrollY; map.classList.add('big'); close.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => { map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2; map.scrollTop = (map.scrollHeight - map.clientHeight) / 2; });
+      close.focus();
+    });
+    close.addEventListener('click', shut);
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && map.classList.contains('big') && !sheet.open) shut(); });
+  })();
 
   // ---------- building cards ----------
   const cards = $('bldg-cards');
@@ -859,7 +894,7 @@ window.dash = (function () {
   });
 
   // ---------- schedule ----------
-  const fourplexes = buildings.filter(b => b.type === 'Fourplex');
+  const fourplexes = buildings.slice().sort((a, b) => lotNum(a.building) - lotNum(b.building));
   const tbl = $('sched-table');
   const thead = el('thead'), hr = el('tr'); hr.append(el('th', null, 'Building'));
   PHASES.forEach(p => hr.append(el('th', null, p))); thead.append(hr); tbl.append(thead);
@@ -881,6 +916,14 @@ window.dash = (function () {
     tb.append(tr);
   });
   tbl.append(tb);
+  // phones: one row per building that opens to its phases
+  const slist = $('sched-list');
+  fourplexes.forEach(b => {
+    const { list: ph } = phaseInfo(b.building);
+    const d = el('details', 'hc-sl'), s = el('summary', 'h');
+    s.append(el('b', null, b.building), el('span', null, stepLine(b) || b.stage));
+    d.append(s, steps(ph)); slist.append(d);
+  });
   function footStepsList(fs) {
     const ol = el('ol', 'hc-steps');
     fs.list.forEach(x => {
