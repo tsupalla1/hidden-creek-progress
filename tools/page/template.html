@@ -49,7 +49,7 @@ window.dash = (function () {
 <style>
 {{FONTS}}
 .hc-page {
-  --hc-font: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --disp: 'Newsreader', Georgia, serif;
+  --hc-font: 'EB Garamond', Garamond, Georgia, serif; --disp: var(--hc-font);
   --muted: var(--color-fg-muted); --line: var(--color-border-line); --panel: var(--color-panel);
   --ahead: color-mix(in oklab, var(--color-fg) 9%, var(--color-panel));
   --gutter: max(16px, env(safe-area-inset-left, 0px));
@@ -397,22 +397,22 @@ window.dash = (function () {
   * { animation: none !important; }
 }
 /* ---------- Signature look (Dec 2026): cover image, fact strip, serif heads, bronze accents ---------- */
-.hc-page { font-size: 1rem; line-height: 1.55; }
+.hc-page { font-size: 1.0625rem; line-height: 1.5; }
 .hc-page *:not(.hc-updated) { border-radius: 4px; }
 .hc-page img, .hc-page .hc-map, .hc-page .hc-phases > span { border-radius: 2px; }
 .hc-page h2 { font-family: var(--disp); font-weight: 400; font-size: 2.1rem; letter-spacing: -.01em; }
-.hc-page h3, .eyebrow, .hc-sched thead th { font-size: .7rem; letter-spacing: .18em; font-weight: 600; color: var(--bronze); }
+.hc-page h3, .eyebrow, .hc-sched thead th { font-size: .76rem; letter-spacing: .16em; font-weight: 600; color: var(--bronze); }
 .sec-head { border-top: 1px solid var(--line); padding-top: 1.4rem; margin-bottom: 1.3rem; }
 .sec-head p { font-style: normal; font-size: .9rem; }
 .hc-brand { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; }
-.hc-tabs a { font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+.hc-tabs a { font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
 .hc-tabs a[aria-current="true"] { background: none; color: var(--color-fg); box-shadow: inset 0 -2px 0 var(--bronze); border-radius: 0; }
 .hc-cover { position: relative; min-height: min(46vh, 30rem); color: #fff; display: flex; align-items: flex-end; background: #1d2a30 50% 45% / cover no-repeat; }
 @media (min-width: 760px) { .hc-cover { min-height: 26rem; } }
 .hc-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,34,40,.55) 0%, rgba(23,34,40,.88) 100%); }
 .hc-cover.photo::before { background: linear-gradient(180deg, rgba(16,24,28,.1) 30%, rgba(16,24,28,.82) 100%); }
 .hc-cover-in { position: relative; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2rem var(--gutter); }
-.hc-mark { display: flex; align-items: center; gap: .9rem; margin: 0; font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: #d9c29b; font-weight: 600; }
+.hc-mark { display: flex; align-items: center; gap: .9rem; margin: 0; font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; color: #d9c29b; font-weight: 600; }
 .hc-mark svg { width: 2.6rem; height: 2.6rem; flex: none; }
 .hc-cover h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(2.6rem, 10vw, 5.2rem); line-height: 1; letter-spacing: -.015em; margin: .9rem 0 .5rem; text-wrap: balance; }
 .hc-cover p.sub { margin: 0; opacity: .9; letter-spacing: .02em; }
@@ -421,7 +421,7 @@ window.dash = (function () {
 .hc-facts div { padding: .9rem var(--gutter); border-right: 1px solid var(--line); }
 .hc-facts div:nth-child(2n) { border-right: 0; }
 @media (min-width: 760px) { .hc-facts div:nth-child(2n) { border-right: 1px solid var(--line); } .hc-facts div:last-child { border-right: 0; } }
-.hc-facts small { display: block; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--bronze); font-weight: 600; }
+.hc-facts small { display: block; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--bronze); font-weight: 600; }
 .hc-facts b { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; }
 @media screen { .hc-title > .eyebrow, .hc-title > .hc-print-name, .hc-title > .loc { display: none; } }
 .hc-hero { padding-top: 1.6rem; grid-template-areas: "plan" "title" "take" "today"; }
@@ -439,7 +439,7 @@ window.dash = (function () {
 .hc-stat .val { font-family: var(--disp); }
 .hc-stat .note { font-style: normal; }
 .hc-recap-sum { font-family: var(--disp); font-style: normal; font-size: 1.3rem; }
-.hc-btn { border: 1px solid var(--color-fg); color: var(--color-fg); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+.hc-btn { border: 1px solid var(--color-fg); color: var(--color-fg); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
 .hc-btn.primary { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
 .hc-btn:hover { background: var(--creek-soft); }
 .hc-btn.primary:hover { background: var(--color-fg); opacity: .9; }
@@ -447,8 +447,8 @@ window.dash = (function () {
 .hc-bldg .name, .hc-sheet .s-name, .hc-sl .h b, .hc-sched tbody th, .ag-date b { font-family: var(--disp); font-weight: 400; }
 .hc-bldg .foot { font-style: normal; }
 .hc-bldg .more { color: var(--amber); font-weight: 600; }
-.hc-pill { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; background: var(--creek-soft); border: 0; color: var(--color-fg); }
-.hc-bldg .hc-pill { font-size: .68rem; }
+.hc-pill { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; background: var(--creek-soft); border: 0; color: var(--color-fg); }
+.hc-bldg .hc-pill { font-size: .74rem; }
 .hc-phases > span { height: 5px; background: var(--tint); }
 .hc-phases > span.done { background: var(--color-fg); }
 .hc-phases > span.now { background: var(--tint); } .hc-phases > span.now::after { background: var(--bronze); }
