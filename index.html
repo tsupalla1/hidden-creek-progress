@@ -22,7 +22,7 @@
 <style>
 :root {
   --color-bg:#f7f4ee; --color-panel:#ffffff; --color-fg:#1d2a30; --color-fg-muted:#66706f; --color-border-line:#e2ddd2;
-  --creek:#1d2a30; --creek-soft:#efe9dd; --amber:#9a6b2f; --bronze:#a8875a; --tint:#ebe6db;
+  --creek:#1d2a30; --creek-soft:#efe9dd; --amber:#9a6b2f; --bronze:#806039; --tint:#ebe6db;
   --st-plans:#7d868c; --st-permit:#2f7bd0; --st-build:#7b3fb3; --st-done:#1f3a5f;
   --shadow: 0 1px 2px rgba(29,42,48,.05);
   color-scheme: light;
@@ -89,10 +89,8 @@ window.dash = (function () {
 
 /* Hero */
 .hc-hero { display: grid; grid-template-columns: 1fr; grid-template-areas: "title" "plan" "take" "today"; gap: 1.5rem; padding-top: 1rem; }
-.hc-hero .hc-title { grid-area: title; } .hc-hero .hc-plan { grid-area: plan; margin-bottom: 0; } .hc-hero .hc-take { grid-area: take; margin: 0; } .hc-hero .hc-today { grid-area: today; }
+.hc-hero .hc-plan { grid-area: plan; margin-bottom: 0; } .hc-hero .hc-take { grid-area: take; margin: 0; } .hc-hero .hc-today { grid-area: today; }
 @media (min-width: 860px) { .hc-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "title today" "take today" "plan plan"; gap: 1rem 2.5rem; align-items: start; } .hc-hero .hc-plan { margin-top: 1rem; } }
-.hc-title .hc-print-name { font-weight: 400; font-size: clamp(2.3rem, 10vw, 3.8rem); line-height: 1; letter-spacing: -.012em; margin: .45rem 0 .6rem; text-wrap: balance; }
-.hc-title .loc { color: var(--creek); font-style: italic; font-size: 1.15rem; margin: 0; }
 .hc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: .7rem; }
 .hc-updated { color: var(--muted); font-size: .92rem; margin: 0; display: inline-flex; align-items: center; gap: .45rem; }
 .hc-updated::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #3aa76d; box-shadow: 0 0 0 3px color-mix(in oklab, #3aa76d 22%, transparent); }
@@ -382,9 +380,8 @@ window.dash = (function () {
   .hc-today .rel { display: none; }
   .hc { gap: 1.3rem; max-width: none; padding: 0; font-size: 10.5pt; }
   .hc-page { font-size: 10.5pt; }
-  .hc-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "title today" "take today" "plan plan"; gap: .8rem 1.2rem; padding-top: 0; }
-  .hc-title .hc-print-name { font-size: 30pt; }
-  .hc-stats { margin-top: 0; }
+  .hc-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "stats today" "take today" "plan plan"; gap: .8rem 1.2rem; padding-top: 0; }
+    .hc-stats { margin-top: 0; }
   .hc-stat .val { font-size: 22pt; }
   .hc-recap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hc-bldgs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
@@ -403,34 +400,28 @@ window.dash = (function () {
 .hc-page *:not(.hc-updated) { border-radius: 4px; }
 .hc-page img, .hc-page .hc-map, .hc-page .hc-phases > span { border-radius: 2px; }
 .hc-page h2 { font-family: var(--disp); font-weight: 400; font-size: 2.1rem; letter-spacing: -.01em; }
-.hc-page h3, .eyebrow, .hc-sched thead th { font-size: .76rem; letter-spacing: .16em; font-weight: 600; color: var(--bronze); }
+.hc-page h3, .eyebrow, .hc-sched thead th { font-size: .76rem; letter-spacing: .1em; font-weight: 600; color: var(--bronze); }
 .sec-head { border-top: 1px solid var(--line); padding-top: 1.4rem; margin-bottom: 1.3rem; }
 .sec-head p { font-style: normal; font-size: .9rem; }
 .hc-brand { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; }
-.hc-tabs a { font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+.hc-tabs a { font-size: .9rem; min-height: 2.75rem; padding-inline: .7rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 500; }
 .hc-tabs a[aria-current="true"] { background: none; color: var(--color-fg); box-shadow: inset 0 -2px 0 var(--bronze); border-radius: 0; }
-.hc-cover { position: relative; min-height: min(46vh, 30rem); color: #fff; display: flex; align-items: flex-end; background: #1d2a30 50% 45% / cover no-repeat; }
-@media (min-width: 760px) { .hc-cover { min-height: 26rem; } }
+.hc-cover { position: relative; min-height: 15rem; color: #fff; display: flex; align-items: flex-end; background: #1d2a30 50% 45% / cover no-repeat; }
+@media (min-width: 760px) { .hc-cover { min-height: 20rem; } }
 .hc-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,34,40,.55) 0%, rgba(23,34,40,.88) 100%); }
 .hc-cover.photo::before { background: linear-gradient(180deg, rgba(16,24,28,.1) 30%, rgba(16,24,28,.82) 100%); }
-.hc-cover-in { position: relative; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2rem var(--gutter); }
-.hc-mark { display: flex; align-items: center; gap: .9rem; margin: 0; font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; color: #d9c29b; font-weight: 600; }
-.hc-mark svg { width: 2.6rem; height: 2.6rem; flex: none; }
-.hc-cover h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(2.6rem, 10vw, 5.2rem); line-height: 1; letter-spacing: -.015em; margin: .9rem 0 .5rem; text-wrap: balance; }
+.hc-cover-in { position: relative; width: 100%; max-width: 72rem; margin: 0 auto; padding: 1.4rem var(--gutter) 1.2rem; scroll-margin-top: 4rem; }
+.hc-cover .hc-meta { margin-top: .7rem; }
+.hc-cover .hc-updated { color: rgba(255,255,255,.88); }
+.hc-cover .hc-share { color: #fff; text-decoration-color: #d9c29b; }
+.hc-mark { display: flex; align-items: center; gap: .8rem; margin: 0; font-size: .78rem; letter-spacing: .1em; line-height: 1.35; text-transform: uppercase; color: #d9c29b; font-weight: 600; }
+.hc-mark svg { width: 2.2rem; height: 2.2rem; flex: none; }
+.hc-cover h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(2.4rem, 10vw, 4.6rem); line-height: 1; letter-spacing: -.015em; margin: .6rem 0 .35rem; text-wrap: balance; }
 .hc-cover p.sub { margin: 0; opacity: .9; letter-spacing: .02em; }
-.hc-facts { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid var(--line); }
-@media (min-width: 760px) { .hc-facts { grid-template-columns: repeat(4, 1fr); } }
-.hc-facts div { padding: .9rem var(--gutter); border-right: 1px solid var(--line); }
-.hc-facts div:nth-child(2n) { border-right: 0; }
-@media (min-width: 760px) { .hc-facts div:nth-child(2n) { border-right: 1px solid var(--line); } .hc-facts div:last-child { border-right: 0; } }
-.hc-facts small { display: block; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--bronze); font-weight: 600; }
-.hc-facts b { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; }
-@media screen { .hc-title > .eyebrow, .hc-title > .hc-print-name, .hc-title > .loc { display: none; } }
-.hc-hero { padding-top: 1.6rem; grid-template-areas: "plan" "title" "take" "today"; }
-@media (min-width: 860px) { .hc-hero { grid-template-areas: "plan plan" "take today" "title today"; } }
-.hc-meta { margin-top: 0; }
-.hc-updated::before { background: var(--bronze); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bronze) 22%, transparent); }
-.hc-share { color: var(--color-fg); text-decoration-color: var(--bronze); }
+.hc-hero { padding-top: 1.2rem; grid-template-areas: "stats" "take" "today" "plan"; }
+.hc-hero .hc-stats { grid-area: stats; margin: 0; }
+@media (min-width: 860px) { .hc-hero { grid-template-areas: "stats today" "take today" "plan plan"; } }
+.hc-updated::before { background: #d9c29b; box-shadow: 0 0 0 3px color-mix(in oklab, var(--bronze) 22%, transparent); }
 .hc-take { font-family: var(--disp); font-style: normal; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.25; max-width: 30ch; }
 .hc-today, .hc-recap, .hc-bldg, .hc-sched-wrap, .hc-sl, .hc-map { border-color: var(--line); box-shadow: var(--shadow); }
 .hc-today { border-top: 3px solid var(--bronze); }
@@ -449,7 +440,7 @@ window.dash = (function () {
 .hc-bldg .name, .hc-sheet .s-name, .hc-sl .h b, .hc-sched tbody th, .ag-date b { font-family: var(--disp); font-weight: 400; }
 .hc-bldg .foot { font-style: normal; }
 .hc-bldg .more { color: var(--amber); font-weight: 600; }
-.hc-pill { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; background: var(--creek-soft); border: 0; color: var(--color-fg); }
+.hc-pill { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; background: var(--creek-soft); border: 0; color: var(--color-fg); }
 .hc-bldg .hc-pill { font-size: .74rem; }
 .hc-phases > span { height: 5px; background: var(--tint); }
 .hc-phases > span.done { background: var(--color-fg); }
@@ -462,7 +453,7 @@ window.dash = (function () {
 .hc-chip { font-size: .85rem; }
 .hc-foot { font-style: normal; text-align: center; }
 .hc-foot::before { content: "Hidden Creek Reserve"; display: block; font-family: var(--disp); font-size: 1.4rem; color: var(--color-fg); margin-bottom: .3rem; }
-@media print { .hc-cover, .hc-facts, .hc-foot::before { display: none !important; } .hc-title .hc-print-name { font-family: var(--disp); } .hc-hero { grid-template-areas: "title today" "take today" "plan plan"; } }
+@media print { .hc-foot::before { display: none !important; } .hc-cover { min-height: 0; background: none !important; color: #000; } .hc-cover::before { display: none; } .hc-cover-in { padding: 0; } .hc-mark, .hc-cover .hc-updated { color: #444; } .hc-mark svg { display: none; } .hc-cover h1 { font-size: 30pt; } .hc-hero { grid-template-areas: "stats today" "take today" "plan plan"; } }
 </style>
 
 <div class="hc-page">
@@ -470,34 +461,29 @@ window.dash = (function () {
   <div class="hc-bar-in">
     <a class="hc-brand" href="#top">Hidden Creek Reserve</a>
     <nav class="hc-tabs" id="hc-tabs" aria-label="Sections">
-      <a href="#today">Today</a><a href="#recap">This week</a><a href="#upcoming">Coming up</a><a href="#buildings">Buildings</a><a href="#schedule">Schedule</a><a href="#photos">Photos</a>
+      <a href="#top">Overview</a><a href="#buildings">Buildings</a><a href="#schedule">Schedule</a><a href="#photos">Photos</a>
     </nav>
   </div>
 </div>
 
 <div class="hc-cover" id="hc-cover">
-  <div class="hc-cover-in">
-    <p class="hc-mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 21 20 9l14 12"/><path d="M10 18v13h20V18"/><path d="M4 35c4-3 8-3 12 0s8 3 12 0 8-3 8-3"/></svg>Construction update</p>
+  <div class="hc-cover-in" id="top">
+    <p class="hc-mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 21 20 9l14 12"/><path d="M10 18v13h20V18"/><path d="M4 35c4-3 8-3 12 0s8 3 12 0 8-3 8-3"/></svg><span>Construction update by Tyler Supalla, Supervisor</span></p>
     <h1>Hidden Creek Reserve</h1>
     <p class="sub">Townhomes in Shawnee, Kansas</p>
+    <div class="hc-meta">
+      <p class="hc-updated">Last updated <time id="hc-updated" datetime="2026-12-18T23:07:28Z"></time></p>
+      <button class="hc-share" id="hc-share" type="button">Share this page</button>
+    </div>
   </div>
-</div>
-<div class="hc-facts" aria-label="About the community">
-  <div><small>Supervisor</small><b>Tyler Supalla</b></div><div><small>Homes</small><b>59 townhomes</b></div>
-  <div><small>Location</small><b>Shawnee, Kansas</b></div><div><small>Community</small><b>With clubhouse</b></div>
 </div>
 
 <main class="hc">
-  <header class="hc-hero" id="top">
-    <div class="hc-title">
-      <p class="eyebrow">Construction update by Tyler Supalla, Supervisor</p>
-      <p class="hc-print-name" aria-hidden="true">Hidden Creek Reserve</p>
-      <p class="loc">Townhomes in Shawnee, Kansas</p>
-      <div class="hc-meta">
-        <p class="hc-updated">Last updated <time id="hc-updated" datetime="2026-12-18T23:07:28Z"></time></p>
-        <button class="hc-share" id="hc-share" type="button">Share this page</button>
-      </div>
-    </div>
+  <header class="hc-hero">
+  <section class="hc-stats" id="kpis" aria-label="At a glance">
+    <div class="hc-stat"><div class="val" id="k-homes">—</div><div class="lbl">homes under construction</div><div class="note" id="k-homes-note"></div></div>
+  </section>
+
     <p class="hc-take" id="takeaway"></p>
     <div class="hc-plan" id="street">
       <div class="hc-map" id="hc-map"><svg id="hc-overlay" viewBox="0 0 1550 770" role="group" aria-label="Hidden Creek Reserve site plan, buildings shaded by construction stage"><rect width="1550" height="770" fill="#fff"/><image id="hc-plat" width="1550" height="770"/><g id="hc-blds"></g></svg><div class="hc-tip" id="hc-tip" hidden></div></div>
@@ -512,9 +498,6 @@ window.dash = (function () {
     </section>
   </header>
 
-  <section class="hc-stats" id="kpis" aria-label="At a glance">
-    <div class="hc-stat"><div class="val" id="k-homes">—</div><div class="lbl">homes under construction</div><div class="note" id="k-homes-note"></div></div>
-  </section>
 
   <section class="hc-video" id="video" hidden>
     <div class="sec-head"><h2>From the air</h2><p id="video-sub">Drone video of the site</p></div>
@@ -954,8 +937,6 @@ window.dash = (function () {
     // fresh footage (today or yesterday) sits near the top; older footage moves below the photos
     const stale = !vids[0].date || dayDiff(vids[0].date, todayISO) < -1;
     if (stale && $('photos')) { $('photos').after(sec); sec.classList.add('older'); $('video-sub').textContent = vids[0].date ? `Latest flyover ${md(vids[0].date)}` : 'Drone video of the site'; }
-    const tab = el('a', null, 'Drone'); tab.href = '#video';
-    const after = document.querySelector(stale ? '#hc-tabs a[href="#photos"]' : '#hc-tabs a[href="#today"]'); after.after(tab);
     const main = $('video-main'), cap = $('video-cap'), list = $('video-list');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
     let io = null;
