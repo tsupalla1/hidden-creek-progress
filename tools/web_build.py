@@ -108,7 +108,8 @@ def main(page, site):
     data = grab(r'<script type="application/json" id="hc-data">(.*?)</script>').group(1)
     vm = grab(r'<script type="application/json" id="hc-videos">(.*?)</script>')
     plat = grab(r'window\.HC_PLAT = "(.*?)"').group(1)
-    fonts = "\n".join(re.findall(r"@font-face \{[^}]*\}", html))
+    fcss = ROOT / "tools/page/fonts.css"  # the layout's own fonts; else the ones index.html carries
+    fonts = fcss.read_text().strip() if fcss.exists() else "\n".join(re.findall(r"@font-face \{[^}]*\}", html))
     upd = grab(r'<time id="hc-updated" datetime="([^"]*)"').group(1)
     if plat.startswith("data:image/"):
         ext = plat.split(";")[0].split("/")[1]
