@@ -140,14 +140,11 @@ window.dash = (function () {
 /* "Next week" is covered by Coming up on screen; the PDF and the email text still include it */
 @media screen { .hc-recap-next { display: none; } }
 .hc-recap-grid h3 { margin-bottom: .6rem; }
-.hc-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; border-top: 1px solid var(--line); padding-top: 1.1rem; }
 .hc-btn { font-size: 1rem; color: var(--creek); background: none; border: 1px solid color-mix(in oklab, var(--creek) 40%, transparent); border-radius: 999px; padding: .45rem 1.1rem; min-height: 2.75rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; }
 .hc-btn:hover { background: var(--creek-soft); }
 .hc-btn:focus-visible { outline: 2px solid var(--creek); outline-offset: 2px; }
 .hc-btn.primary { background: var(--creek); color: var(--color-bg); border-color: var(--creek); }
 .hc-btn svg { width: 1.05em; height: 1.05em; }
-.hc-copied { color: var(--muted); font-style: italic; font-size: .92rem; }
-.hc-recap-text { width: 100%; min-height: 12rem; font: .9rem/1.45 ui-monospace, Menlo, monospace; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--line); border-radius: 10px; padding: .7rem; }
 
 /* Site plan */
 .hc-plan { margin-bottom: 1.25rem; --pl-ink:#26302c; --pl-future:#d9c198; }
@@ -376,7 +373,7 @@ window.dash = (function () {
 .hc-lb .lb-prev { left: 1rem; } .hc-lb .lb-next { right: 1rem; }
 
 @media print {
-  .hc-bar, .hc-share, #plan-big, .hc-plan-close, .hc-actions, .hc-recap-text, .hc-plan-foot .hc-seg, .hc-chips, .hc-sheet, .hc-lb, .hc-more, .hc-sched-list, .hc-bldg .cover, .hc-bldg .more, .hc-tip { display: none !important; }
+  .hc-bar, .hc-share, #plan-big, .hc-plan-close, .hc-plan-foot .hc-seg, .hc-chips, .hc-sheet, .hc-lb, .hc-more, .hc-sched-list, .hc-bldg .cover, .hc-bldg .more, .hc-tip { display: none !important; }
   .hc-sched-wrap { display: block !important; overflow: visible; box-shadow: none; }
   body, .hc-page { background: #fff !important; }
   .hc-recap { break-inside: auto; }
@@ -526,12 +523,6 @@ window.dash = (function () {
       <div><h3>This week</h3><ul class="dots" id="recap-this"></ul></div>
       <div class="hc-recap-next"><h3>Next week</h3><ul class="dots open" id="recap-next"></ul></div>
     </div>
-    <div class="hc-actions">
-      <a class="hc-btn primary" id="recap-pdf" href="https://progress.hiddencreekreserve.com/recap.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 15v2h12v-2"/></svg>Download PDF</a>
-      <button class="hc-btn" id="recap-copy" type="button">Copy as email</button>
-      <span class="hc-copied" id="recap-copied" role="status"></span>
-    </div>
-    <textarea id="recap-text" class="hc-recap-text" readonly hidden aria-label="Recap as email text"></textarea>
   </section>
 
   <section id="upcoming">
@@ -774,20 +765,6 @@ window.dash = (function () {
     const items = rc.filter(r => r.kind === k);
     if (!items.length) $(id).append(el('li', 'muted', 'Nothing listed yet.'));
     items.forEach(r => { const li = el('li'); li.append(lotLine(r.scope, r.text)); $(id).append(li); });
-  });
-  const recapText = () => {
-    const line = (r) => `- ${r.scope ? r.scope + ': ' : ''}${r.text}`;
-    const out = [`Hidden Creek Reserve construction update${weekOf ? ', week of ' + fmt({ month: 'long', day: 'numeric', year: 'numeric' })(weekOf) : ''}`, ''];
-    if (sum) out.push(sum.text, '');
-    out.push('This week', ...rc.filter(r => r.kind === 'this').map(line), '', 'Next week', ...rc.filter(r => r.kind === 'next').map(line), '', 'Where each building stands');
-    buildings.forEach(b => out.push(`- ${b.building} (${String(b.type).toLowerCase()}): ${b.stage}`));
-    out.push('', 'Progress page with photos and schedule: ' + SITE, 'PDF version: ' + SITE + 'recap.pdf');
-    return out.join('\n');
-  };
-  $('recap-copy').addEventListener('click', () => {
-    const txt = recapText(), ta = $('recap-text'), msg = $('recap-copied');
-    const fallback = () => { ta.value = txt; ta.hidden = false; ta.focus(); ta.select(); msg.textContent = 'Select all and copy the text below.'; };
-    try { navigator.clipboard.writeText(txt).then(() => { msg.textContent = 'Copied. Paste it into an email.'; ta.hidden = true; }, fallback); } catch (e) { fallback(); }
   });
 
   // ---------- site plan ----------
