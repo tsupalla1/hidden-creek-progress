@@ -41,7 +41,12 @@ MAX_PHOTOS = 48          # newest photos kept on the page
 TIMELINE_MAX = 12        # frames per building on its timeline
 OLD_EDGE = 560           # older timeline frames are kept small
 OLD_QUALITY = 50
-CAMERA_NAME = re.compile(r"^(img|dsc|dscn|pxl|photo|image|mvimg|screenshot)?[\s_-]*\d*$|\bdcim\b", re.I)
+# Phone/camera names, plus the random UUID names iPhones give shared or AirDropped photos.
+CAMERA_NAME = re.compile(
+    r"^(img|dsc|dscn|pxl|photo|image|mvimg|screenshot)?[\s_-]*\d*$|\bdcim\b"
+    r"|^[0-9a-f]{8}([\s_-]*[0-9a-f]{4}){3}[\s_-]*[0-9a-f]{12}$",
+    re.I,
+)
 
 
 def heic_support():
