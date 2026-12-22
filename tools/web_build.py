@@ -95,7 +95,7 @@ def main(page, site):
             shutil.copy2(CACHE / n, site / "p" / n)
         date = c["exif_date"] or ph.commit_date(path) or "1970-01-01"
         photos.append({
-            "building": ph.building_for(path), "date": date, "caption": ph.caption_for(path.stem),
+            "building": ph.building_for(path), "date": date, "caption": "",
             "src": "p/" + c["names"]["f"], "thumb": "p/" + c["names"]["t"], "w": c["w"], "h": c["h"],
             "file": str(path.relative_to(ROOT)), "t": ph.added_at(path),
         })

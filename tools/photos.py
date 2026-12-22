@@ -7,7 +7,8 @@ Photos live in one folder per building, e.g. photos/lots-11-14/ or
 photos/Lots 11-14/. Anything else (photos/site/ or loose files) is filed
 under "Site". The date comes from a YYYY-MM-DD at the start of the file
 name, then the camera's EXIF date, then the day the file was committed.
-Words after the date become the caption ("2026-11-03 framing starts.jpg").
+Photos carry no caption: the page labels each one with the building's stage
+on that date (Tyler, 2026-12-21), so odd file names never show up.
 
 Each photo is shrunk to a web-sized WebP and written into the page's
 <script id="hc-photos"> block, so the page needs no outside image host.
@@ -128,7 +129,7 @@ def load(path, edge=MAX_EDGE, quality=QUALITY):
     return {
         "building": building_for(path),
         "date": date,
-        "caption": caption_for(path.stem),
+        "caption": "",  # page shows the stage on that date
         "src": "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode(),
         "w": img.width,
         "h": img.height,
