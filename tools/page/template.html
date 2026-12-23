@@ -648,9 +648,11 @@ window.dash = (function () {
     { name: 'Slab', re: /slab pour|slabs? poured|basement floor|floor pour/i, done: /poured|done|complete|finished/i, did: 'Slab poured' }
   ];
   const NOT_WORK = /\b(?:plans?|scheduled|planned|coordinated|approach|approved|delivered|target)\b/i;
+  // These buildings were built without piers, so their foundation steps start at the footings.
+  const NO_PIERS = new Set(['Lots 50-53', 'Lots 56-59']);
   const footSteps = (building, type) => {
     const ms = rows('milestones').filter(m => (m.scope === building || covers(m.scope, building, type)) && !NOT_WORK.test(m.milestone));
-    const list = FSTEPS.map(f => {
+    const list = FSTEPS.filter(f => !(f.name === 'Piers' && NO_PIERS.has(building))).map(f => {
       let status = 'wait', date = '';
       ms.forEach(m => {
         if (!f.re.test(m.milestone) || (f.not && f.not.test(m.milestone))) return;
@@ -679,6 +681,7 @@ window.dash = (function () {
     const wrap = el('div'), bar = el('div', 'hc-phases f6'), lbl = el('div', 'hc-phase-lbl f6');
     const curIdx = fs.list.findIndex(x => x.status !== 'done');
     fs.list.forEach((x, i) => { bar.append(el('span', x.status === 'done' ? 'done' : x.status === 'now' ? 'now' : '')); lbl.append(el('span', i === curIdx ? 'now' : '', x.short || x.name)); });
+    const cols = `repeat(${fs.list.length}, minmax(0, 1fr))`; bar.style.gridTemplateColumns = cols; lbl.style.gridTemplateColumns = cols;
     bar.setAttribute('aria-hidden', 'true'); wrap.append(bar, lbl); return wrap;
   };
   const stepLine = (b) => {
