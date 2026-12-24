@@ -634,6 +634,9 @@ window.dash = (function () {
       const r = sched.find(x => x.phase === p) || {};
       return { phase: p, status: r.actual_end ? 'done' : r.actual_start ? 'now' : 'wait', ...r };
     });
+    // Once a later phase has started (framing, say), the phases before it read as finished, even if no end date was written.
+    let far = -1; list.forEach((x, i) => { if (x.status !== 'wait') far = i; });
+    list.forEach((x, i) => { if (i < far && x.status === 'now') x.status = 'done'; });
     const pct = Math.round(list.reduce((s, p) => s + (p.status === 'done' ? WEIGHT[p.phase] : p.status === 'now' ? WEIGHT[p.phase] / 2 : 0), 0));
     return { list, pct };
   };
@@ -673,7 +676,7 @@ window.dash = (function () {
     return { list, label, next: nxt ? nxt.name : null, inFoundation: !fin };
   };
   const inFoundation = (b) => {
-    if (b.type !== 'Fourplex') return false;
+    if (b.type !== 'Fourplex' || Number(b.stage_index) >= 3) return false;
     const ph = phaseInfo(b.building).list;
     return ph[0].status === 'now' || (ph[0].status === 'wait' && Number(b.stage_index) === 2);
   };
